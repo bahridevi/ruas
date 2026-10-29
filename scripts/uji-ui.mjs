@@ -228,6 +228,13 @@ assert.ok(daun.length > 30, 'Sudut Daun ditemukan di CSS');
 for (const [s, R, r, R2, r2] of daun) assert.ok(R === R2 && r === r2 && +R === 4 * r, `Sudut Daun harus R:r = 4:1, lengkung di kiri-atas: ${s}`);
 console.log(`✓ ${daun.length} Sudut Daun di ruas-ui.css berbanding 4:1`);
 
+// Bingkai DataTable: Ringkasan, Saringan, Daftar memakai token lebar, warna, dan ruang dalam (tema & perangkat bisa mengatur).
+const bingkaiTabel = css.match(/\.ruas-datatable \.ruas-bab \{[^}]*\}/)?.[0] ?? '';
+assert.match(bingkaiTabel, /border: var\(--ruas-bingkai-lebar, 1px\) solid var\(--ruas-bingkai, var\(--ruas-line\)\)/, 'bingkai DataTable memakai --ruas-bingkai-lebar dan --ruas-bingkai');
+assert.match(bingkaiTabel, /padding: var\(--ruas-bingkai-isi\)/, 'ruang dalam bingkai DataTable lewat token');
+assert.match(css, /--ruas-bingkai-isi: 2px 10px 4px;/, 'token --ruas-bingkai-isi ada di :root');
+console.log('✓ bingkai DataTable memakai token (lebar, warna, ruang dalam)');
+
 // Ikon tersemat: hiasan disembunyikan, berlabel jadi gambar bermakna; kelas ukuran/gaya/nada.
 const ubin = r(h(UI.IconTile, { icon: h('svg'), tone: 'danger', size: 'lg', variant: 'solid' }));
 assert.match(ubin, /class="ruas-ikon ruas-ikon-lg ruas-ikon-solid ruas-ikon-danger" aria-hidden="true"/);
