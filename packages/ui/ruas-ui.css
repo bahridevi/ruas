@@ -183,7 +183,7 @@ textarea.ruas-input { min-height: 96px; resize: vertical; line-height: 1.5; }
 .ruas-tab:is(:hover, :focus-visible) { outline-offset: -3px; }
 .ruas-tab:disabled { opacity: .45; cursor: not-allowed; }
 .ruas-tab-badge { font: 600 .7rem/1 var(--ruas-mono); padding: 3px 6px; border-radius: 6px 1.5px 6px 1.5px; background: color-mix(in srgb, currentColor 12%, transparent); }
-.ruas-tabpanel { padding-top: 16px; }
+.ruas-tabpanel { padding-top: 16px; display: grid; gap: 10px; }
 /* size="sm": tab padat untuk sub-halaman; anak langsung saja agar Tabs bersarang tetap ukurannya sendiri. */
 .ruas-tabs-sm > .ruas-tablist > .ruas-tab { padding: 6px 10px; gap: 6px; font-size: .82rem; }
 .ruas-tabs-sm > .ruas-tablist > .ruas-tab svg { width: 16px; height: 16px; }
@@ -219,7 +219,7 @@ textarea.ruas-input { min-height: 96px; resize: vertical; line-height: 1.5; }
 .ruas-bab-meta { margin-inline-start: auto; padding-inline-start: 8px; font: 600 .75rem/1.2 var(--ruas-mono); color: var(--ruas-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .ruas-bab-aksi { display: flex; flex-wrap: wrap; gap: 6px; }
 .ruas-bab-isi { display: grid; gap: 10px; padding: 0 14px 14px; min-width: 0; }
-.ruas-bab-isi > *, .ruas-tabs, .ruas-kelompok > * { min-width: 0; }
+.ruas-bab-isi > *, .ruas-tabs, .ruas-kelompok > *, .ruas-tabpanel > * { min-width: 0; }
 @media (max-width: 600px) {
   :root { --ruas-bingkai-isi: 2px 8px 4px; }
   .ruas-bab-isi { padding: 0 10px 12px; }
