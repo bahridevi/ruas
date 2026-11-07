@@ -179,6 +179,7 @@ assert.match(menuTgl({ period: { from: '2026-01-01', to: '2026-06-30' }, default
 assert.equal((menuTgl({ defaultValue: { from: '2026-03-02', to: '2026-03-09' } }).match(/type="date"/g) || []).length, 2, 'rentang bebas → Dari–Sampai');
 assert.match(menuTgl({ defaultValue: { from: '2026-03-09', to: '2026-03-02' } }), /role="alert".*Tanggal awal harus sebelum/, 'rentang terbalik ditolak (select)');
 assert.match(r(h(UI.DateRange, {})), /7 hari terakhir.*Bulan lalu/, 'tombol preset 0.6.0 tetap');
+assert.match(menuTgl({ defaultValue: UI.dateRangePreset('bulanLalu') }), /<option value="bulanLalu" selected="">Bulan lalu/, 'menu Tanggal memuat Bulan lalu');
 assert.match(r(h(UI.NumberInput, { label: 'Gaji', prefix: 'Rp', defaultValue: 1250000 })), /inputMode="numeric"[^>]*value="1\.250\.000"|value="1\.250\.000"[^>]*/i);
 // Desimal & locale: sen tampil lengkap, papan ketik desimal di HP, pemisah mengikuti negara.
 const isianAngka = p => r(h(UI.NumberInput, { label: 'Nominal', ...p })).match(/<input[^>]*>/)[0];

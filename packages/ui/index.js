@@ -915,7 +915,7 @@ const PRESET = {
   tahunLalu: d => [new Date(d.getFullYear() - 1, 0, 1), new Date(d.getFullYear() - 1, 11, 31)],
 };
 const PRESET_TOMBOL = ['hariIni', 'tujuhHari', 'bulanIni', 'bulanLalu', 'tahunIni'];
-const PRESET_MENU = ['hariIni', 'mingguIni', 'bulanIni', 'tahunIni', 'tahunLalu'];
+const PRESET_MENU = ['hariIni', 'mingguIni', 'bulanIni', 'bulanLalu', 'tahunIni', 'tahunLalu'];
 export const dateRangePreset = (kunci, kini = new Date()) => { const [a, b] = PRESET[kunci](kini); return { from: tgl(a), to: tgl(b) }; };
 
 // Label cetak: "01/10/2026 – 15/10/2026", satu tanggal, atau "Semua tanggal" bila kosong.
