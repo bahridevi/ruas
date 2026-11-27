@@ -252,7 +252,7 @@ textarea.ruas-input { min-height: 96px; resize: vertical; line-height: 1.5; }
   .ruas-saringan-samping .ruas-field { grid-template-columns: var(--ruas-saring-label, 5.5em) minmax(0, 1fr); }
   .ruas-saringan-samping .ruas-label { white-space: normal; }
 }
-.ruas-tabel-gulir { min-width: 0; max-width: 100%; overflow-x: auto; background: var(--ruas-surface); border: var(--ruas-bingkai-lebar, 1px) solid var(--ruas-bingkai, var(--ruas-line)); border-radius: 12px 3px 12px 3px; }
+.ruas-tabel-gulir { position: relative; min-width: 0; max-width: 100%; overflow-x: auto; background: var(--ruas-surface); border: var(--ruas-bingkai-lebar, 1px) solid var(--ruas-bingkai, var(--ruas-line)); border-radius: 12px 3px 12px 3px; }
 /* Padat: sel 4 px atas-bawah, garis baris tipis, zebra lembut (baris rincian tidak dihitung), sorot jelas saat hover. */
 .ruas-tabel { --sel-y: 4px; --sel-x: 10px; width: 100%; border-collapse: collapse; font-size: .85rem; line-height: 1.35; font-variant-numeric: tabular-nums; }
 .ruas-tabel th, .ruas-tabel td { padding: var(--sel-y) var(--sel-x); text-align: start; vertical-align: middle; border-bottom: 1px solid color-mix(in srgb, var(--ruas-line) 60%, transparent); }
