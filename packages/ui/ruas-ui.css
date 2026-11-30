@@ -123,6 +123,13 @@
 .ruas-input[aria-invalid="true"] { border-color: var(--ruas-bahaya); }
 .ruas-input[aria-invalid="true"]:focus-visible { outline-color: var(--ruas-bahaya); }
 .ruas-input:disabled { opacity: .6; cursor: not-allowed; }
+/* Sandi: tombol mata di dalam isian; isian memberi ruang di ujung. Di RTL ikut berbalik lewat inset-inline. */
+.ruas-sandi { position: relative; min-width: 0; }
+.ruas-sandi > .ruas-input { padding-inline-end: 44px; }
+.ruas-sandi-btn { position: absolute; top: 50%; inset-inline-end: 4px; translate: 0 -50%; display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 8px 2px 8px 2px; background: none; color: var(--ruas-muted); cursor: pointer; }
+.ruas-sandi-btn:hover:not(:disabled) { color: var(--ruas-bambu); background: color-mix(in srgb, var(--ruas-bambu) 12%, transparent); }
+.ruas-sandi-btn:focus-visible { outline: 2px solid var(--ruas-bambu); outline-offset: 1px; }
+.ruas-sandi-btn:disabled { opacity: .5; cursor: not-allowed; }
 textarea.ruas-input { min-height: 96px; resize: vertical; line-height: 1.5; }
 .ruas-select { position: relative; }
 .ruas-select select { appearance: none; -webkit-appearance: none; padding-inline-end: 34px; cursor: pointer; }

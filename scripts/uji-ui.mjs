@@ -29,6 +29,10 @@ assert.notEqual(olah(data, kolom, { sort: { key: 'gaji', dir: 'asc' } }), data, 
 // Isian: label terhubung, galat diumumkan, aria-invalid.
 const isian = r(h(UI.Input, { label: 'Email', id: 'e', required: true, hint: 'Kantor', error: 'Email wajib diisi.' }));
 assert.match(isian, /<label for="e"/);
+const sandi = r(h(UI.Input, { type: 'password', label: 'Sandi', name: 'sandi' }));
+assert.match(sandi, /<input[^>]*type="password"/, 'sandi mulai tersembunyi');
+assert.match(sandi, /class="ruas-sandi-btn"[^>]*aria-label="Tampilkan sandi"/, 'tombol mata berlabel');
+assert.doesNotMatch(r(h(UI.Input, { label: 'Nama' })), /ruas-sandi/, 'isian biasa tanpa tombol mata');
 assert.match(isian, /aria-describedby="e-hint e-error"/);
 assert.match(isian, /aria-invalid="true"/);
 assert.match(isian, /role="alert"[^>]*>.*Email wajib diisi\./);

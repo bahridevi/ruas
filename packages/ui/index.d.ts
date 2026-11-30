@@ -14,6 +14,7 @@ export interface Labels {
   kolom: string; tampilkanKolom: string; unduhCsv: string; gagalUnduh: string;
   aksi: string; navigasi: string; jejak: string; bukaMenu: string; tutupMenu: string; ciutkanMenu: string; lebarkanMenu: string; lewati: string;
   palet: string; cariPerintah: string; tanpaHasil: string; hasil: (n: number) => string; pemberitahuan: string; pilihOpsi: string; opsiLagi: (n: number) => string;
+  tampilkanSandi: string; sembunyikanSandi: string;
   dari: string; sampai: string; rentangSalah: string; hariIni: string; tujuhHari: string; bulanIni: string; bulanLalu: string; tahunIni: string;
   tanggal: string; mingguIni: string; tahunLalu: string; rentangTanggal: string; semuaTanggal: string; periode: string;
   seretBerkas: string; pilihBerkas: string; hapusBerkas: (nama: string) => string; terlaluBesar: (nama: string, batas: string) => string; jenisSalah: (nama: string) => string; batasBerkas: (batas: string) => string;
@@ -48,7 +49,7 @@ export declare function IconTile(props: HTMLAttributes<HTMLSpanElement> & {
 interface FieldBits { label?: ReactNode; hint?: ReactNode; error?: ReactNode; fieldClassName?: string }
 export interface FieldControlProps { id: string; 'aria-describedby'?: string; 'aria-invalid'?: true; required?: boolean }
 export declare function Field(props: { label?: ReactNode; hint?: ReactNode; error?: ReactNode; required?: boolean; id?: string; className?: string; children: (control: FieldControlProps) => ReactNode }): JSX.Element;
-export declare const Input: ForwardRefExoticComponent<FieldBits & InputHTMLAttributes<HTMLInputElement> & RefAttributes<HTMLInputElement>>;
+export declare const Input: ForwardRefExoticComponent<FieldBits & InputHTMLAttributes<HTMLInputElement> & Teks & RefAttributes<HTMLInputElement>>;
 export declare const Textarea: ForwardRefExoticComponent<FieldBits & TextareaHTMLAttributes<HTMLTextAreaElement> & RefAttributes<HTMLTextAreaElement>>;
 export type Option = string | { value: string; label: ReactNode; disabled?: boolean };
 export declare const Select: ForwardRefExoticComponent<FieldBits & SelectHTMLAttributes<HTMLSelectElement> & { options?: Option[]; placeholder?: string } & RefAttributes<HTMLSelectElement>>;

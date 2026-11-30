@@ -3,7 +3,7 @@
 // Teks bawaan berbahasa Indonesia; ganti lewat prop `labels` (bahasa lain siap pakai di bahasa.js). Ikon dari @ruas-icons/react.
 import { Fragment, createContext, createElement as h, forwardRef, useCallback, useContext, useEffect, useId, useLayoutEffect as useLayoutEffectAsli, useMemo, useRef, useState } from 'react';
 import {
-  Check, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, CircleCheck, CircleX, Close, CloudUpload, DotsHorizontal, Download, Eye, File as IkonBerkas,
+  Check, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, CircleCheck, CircleX, Close, CloudUpload, DotsHorizontal, Download, Eye, EyeOff, File as IkonBerkas,
   Info, Loader, Menu as IkonMenu, Minus, Printer, Search, Sort, Table, TrendingDown, TrendingUp, TriangleAlert,
 } from '@ruas-icons/react';
 
@@ -31,6 +31,7 @@ export const LABEL = {
   ciutkanMenu: 'Ciutkan menu samping', lebarkanMenu: 'Lebarkan menu samping', lewati: 'Lewati ke isi',
   palet: 'Palet perintah', cariPerintah: 'Cari halaman atau perintah…', tanpaHasil: 'Tidak ada yang cocok.', hasil: n => `${angka(n)} hasil`,
   pemberitahuan: 'Pemberitahuan', pilihOpsi: 'Pilih…', opsiLagi: n => `${angka(n)} pilihan lain. Ketik untuk mempersempit.`,
+  tampilkanSandi: 'Tampilkan sandi', sembunyikanSandi: 'Sembunyikan sandi',
   dari: 'Dari', sampai: 'Sampai', rentangSalah: 'Tanggal awal harus sebelum atau sama dengan tanggal akhir.',
   hariIni: 'Hari ini', tujuhHari: '7 hari terakhir', bulanIni: 'Bulan ini', bulanLalu: 'Bulan lalu', tahunIni: 'Tahun ini',
   tanggal: 'Tanggal', mingguIni: 'Minggu ini', tahunLalu: 'Tahun lalu', rentangTanggal: 'Rentang tanggal…', semuaTanggal: 'Semua tanggal', periode: 'Periode',
@@ -93,7 +94,20 @@ const isian = tag => forwardRef(function Isian({ label, hint, error, id, classNa
   return h(Field, { label, hint, error, id, required: p.required, className: fieldClassName },
     a => h(tag, { ref, className: cx('ruas-input', className), ...a, ...p }));
 });
-export const Input = isian('input');
+const IsianSandi = forwardRef(function IsianSandi({ label, hint, error, id, className, fieldClassName, labels, ...p }, ref) {
+  const L = { ...LABEL, ...labels };
+  const [tampak, setTampak] = useState(false);
+  const teks = tampak ? L.sembunyikanSandi : L.tampilkanSandi;
+  return h(Field, { label, hint, error, id, required: p.required, className: fieldClassName },
+    a => h('div', { className: 'ruas-sandi' },
+      h('input', { ref, className: cx('ruas-input', className), ...a, ...p, type: tampak ? 'text' : 'password' }),
+      h('button', { type: 'button', className: 'ruas-sandi-btn', 'aria-label': teks, title: teks, disabled: p.disabled, onClick: () => setTampak(v => !v) },
+        h(tampak ? EyeOff : Eye, { size: 18 }))));
+});
+const InputBiasa = isian('input');
+export const Input = forwardRef(function Input(props, ref) {
+  return props.type === 'password' ? h(IsianSandi, { ...props, ref }) : h(InputBiasa, { ...props, ref });
+});
 export const Textarea = isian('textarea');
 
 export const Select = forwardRef(function Select({ label, hint, error, id, className, fieldClassName, options, placeholder, children, ...p }, ref) {
